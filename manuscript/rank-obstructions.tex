@@ -1,0 +1,599 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{mathtools,amssymb}
+\usepackage[no-math]{fontspec}
+\usepackage[hidelinks]{hyperref}
+
+\IfFontExistsTF{FandolSong-Regular}
+  {\newfontfamily\CJKname{FandolSong-Regular}}
+  {\IfFontExistsTF{SimSun}
+    {\newfontfamily\CJKname{SimSun}}
+    {\newfontfamily\CJKname{Microsoft YaHei}}}
+\DeclareRobustCommand{\PenName}{{\CJKname 薪王}}
+\pdfstringdefDisableCommands{\def\PenName{薪王}}
+\hypersetup{unicode,pdftitle={The cost of prescribed rank for rotation unitaries},
+  pdfauthor={薪王}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+
+\title[The cost of prescribed rank]{The cost of prescribed rank for rotation unitaries}
+\author[\PenName]{\PenName}
+\subjclass[2020]{Primary 47L65, 46L87; Secondary 47A55, 11J13}
+\keywords{Noncommutative torus, finite-rank compression, commutator, Diophantine approximation}
+
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Let \(U_1,\ldots,U_d\) be the canonical unitaries of a simple noncommutative torus with phase matrix \(\Theta\). We estimate the smallest operator-norm error with which a projection of prescribed finite rank can reduce these unitaries simultaneously. In dimensions two and three the squared error equals, to first order with a uniform quadratic remainder, \(\pi\) times the distance from \(\Theta\) to the rank-dependent lattice of alternating rational phases. The norm defining this distance is a positive-semidefinite completion norm. For two unitaries it reduces to the usual distance to rational rotations with the prescribed denominator. For three unitaries it contains an obstruction that is invisible to separate tests on pairs. The lower bound comes from a single Gram matrix built from the off-diagonal corners of the compressed unitaries. The upper bound uses a rational clock representation tensored with a Gaussian Weyl representation. In dimension four the pairwise lattice can fail to describe the admissible rational phases.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A counterexample to the classical invariant subspace problem on \(\ell^2\) was reported in December 2026 \cite{ISP}. It provides a context for asking what quantitative forms of invariance persist when exact invariant subspaces cannot be inferred. We study a different setting in which both the algebraic relations and the errors in finite-dimensional compressions can be measured.
+
+For rotation unitaries \(U,V\) satisfying \(UV=e^{2\pi i\theta}VU\), consider a rank-\(r\) subspace that nearly reduces both. Compressing \(U\) and \(V\) to this subspace produces two almost unitary matrices. If those matrices satisfied the relation exactly, taking determinants would give \(r\theta\in\mathbb Z\). The compression relation has a quadratic error in the off-diagonal corners. This makes the square of the leakage a natural quantity to compare with \(\operatorname{dist}(\theta,r^{-1}\mathbb Z)\). A rational clock pair and a squeezed Gaussian give the complementary bound.
+
+With three generators, the pairwise determinant obstructions share the same off-diagonal corners. They therefore impose a simultaneous positive-semidefinite condition. For instance, a skew error matrix with three upper-triangular entries of the same absolute size \(a\) has completion cost \(2a/\sqrt3\), whereas the three two-generator estimates each detect only \(a\). The main theorem shows that this additional cost is attained to first order. Every alternating \(3\times3\) rational matrix with denominator \(r\) can be realized in dimension \(r\), which is a feature of three generators. We give a four-generator example where this finite-dimensional realization fails.
+
+The AF embedding of Pimsner and Voiculescu \cite{PV} and the work of Brown \cite{Brown} use rational models to approximate the irrational rotation algebra and its spectra. Haagerup and R{\o}rdam \cite{HR} obtained the square-root scale for norm perturbations of rotation generators. The exact rank of the projection is prescribed here, and all compressions of that rank enter the infimum. Exel's trace-log method \cite{Exel} supplies the underlying integer obstruction for almost commuting matrices. Our lower bound retains the common corner geometry in its trace-log expansion.
+
+The Gaussian construction uses the Weyl compression mechanism of Gerhold and Shalit \cite{GS} and of Gerhold, Pandey, Shalit and Solel \cite{GPSS}. In two generators their dilation result already gives the Gaussian finite-rank upper bound when applied to a rational clock pair. In three generators we optimize the vacuum Gram matrix and compare that optimization with the Gram matrix forced by an arbitrary compression. The repair in higher dimensions cannot be made with the pair-phase lattice alone. Section~\ref{sec:trace} gives a fixed four-generator example where an additional trace constraint determines a larger scale.
+
+\section{Statement and notation}\label{sec:main}
+
+For a real alternating matrix \(\Theta=(\theta_{ij})_{i,j=1}^d\), let \(A_\Theta\) be the universal unital \(C^*\)-algebra generated by unitaries \(u_i\) satisfying
+\[
+ u_i u_j=e^{2\pi i\theta_{ij}}u_j u_i .
+\]
+We assume simplicity when it is stated. In particular, \(A_\Theta\) is simple when
+\(\{k\in\mathbb Z^d:\Theta k\in\mathbb Z^d\}=\{0\}\) \cite{Slawny}. Fix a nonzero unital representation on a separable Hilbert space, write \(U_i\) for the represented unitaries, and set
+\begin{equation}\label{eq:delta}
+\delta(P)=\max_i\|(I-P)U_iP\|,\qquad
+\delta_r(\Theta)=\inf_{\operatorname{rank}P=r}\delta(P).
+\end{equation}
+The infimum is over orthogonal projections. When a representation is not fixed by the context, the notation \(\delta_r(\pi)\) denotes its version of \eqref{eq:delta}.
+
+If \(U\) is unitary and \(P\) has finite rank, the norms of \((I-P)UP\) and \((I-P)U^*P\) agree. Indeed, writing \(A=PUP|_{PH}\), their squares are the largest eigenvalues of \(I-A^*A\) and \(I-AA^*\). Thus \(\|(I-P)UP\|=\|[P,U]\|\), and adjoining \(U_i^*\) does not change \eqref{eq:delta}. In an irreducible representation the augmented tuple has no proper nonzero common closed invariant subspace, since such a subspace would reduce the representation.
+
+For a real alternating matrix \(E\), define
+\begin{equation}\label{eq:mu}
+\begin{aligned}
+\mu(E)&=\min\{\max_i G_{ii}:G=G^*\succeq0,\ \operatorname{Im}G=E\},\\
+D_r(\Theta)&=\min_{M\in\operatorname{Alt}_d(\mathbb Z)}\mu(\Theta-M/r).
+\end{aligned}
+\end{equation}
+Here \(\operatorname{Im}\) is entrywise. The first minimum is attained, because bounding the diagonal of a positive matrix bounds every entry. Furthermore,
+\begin{equation}\label{eq:mu-bds}
+ \max_{i<j}|E_{ij}|\leq\mu(E)\leq \|E\|_{\mathrm{op}} .
+\end{equation}
+The lower bound follows from the \(2\times2\) principal minors. For the upper bound use \(G=\|E\|_{\mathrm{op}}I+iE\). Addition, real scaling and complex conjugation show that \(\mu\) is a norm. In particular the second minimum is attained. Rounding the individual phases gives \(D_r(\Theta)\le (d-1)/(2r)\).
+
+\begin{theorem}[Prescribed-rank asymptotics]\label{thm:main}
+Let \(d=2\) or \(3\) and suppose \(A_\Theta\) is simple. Then \(\delta_r(\Theta)\) is independent of the chosen nonzero separable unital representation and
+\begin{equation}\label{eq:main}
+\pi D_r(\Theta)-C_d D_r(\Theta)^2
+\ \leq\ \delta_r(\Theta)^2
+\ \leq\ 1-e^{-\pi D_r(\Theta)} .
+\end{equation}
+For \(d=2\) and \(\theta=\theta_{12}\),
+\[
+D_r(\Theta)=\frac{\operatorname{dist}(r\theta,\mathbb Z)}r .
+\]
+For \(d=3\), choose \(E_{ij}=\theta_{ij}-m_{ij}/r\), \(i<j\), by rounding each \(r\theta_{ij}\) to a nearest integer \(m_{ij}\). Then
+\[
+D_r(\Theta)=2\max_{p_i\geq0,\ \sum_i p_i=1}
+           \Big(\sum_{i<j}p_i p_j E_{ij}^{\,2}\Big)^{1/2}.
+\]
+\end{theorem}
+
+The first-order constant in \eqref{eq:main} is uniform in \(\Theta\). The quadratic remainder is expressed in terms of \(D_r\), rather than \(r^{-1}\), so it also controls ranks at exceptionally good approximants. In arbitrary dimension the Gram lower bound remains valid. The upper construction applies whenever the selected rational phase matrix admits an \(r\)-dimensional representation.
+
+\section{Lower bounds from finite-dimensional compressions}
+\label{sec:lower}
+
+Let $U_1,\ldots,U_d$ be unitaries on a complex Hilbert space and suppose
+\[
+    U_iU_j=\omega_{ij}U_jU_i,
+    \qquad \omega_{ij}=\exp(2\pi i\Theta_{ij}).
+\]
+For a finite-rank orthogonal projection $P$ of rank $r\geq1$ write
+$Q=I-P$, $F=PH$, and $\delta_i=\|QU_iP\|$. On $F$ and from $F$ to
+$QH$, respectively, put
+\begin{equation}
+    A_i=PU_i|_F,\qquad B_i=QU_i|_F,\qquad C_i=QU_i^*|_F.
+    \label{eq:lower-blocks}
+\end{equation}
+Unitarity gives the two identities
+\begin{equation}
+    A_i^*A_i+B_i^*B_i=I_F,\qquad
+    A_iA_i^*+C_i^*C_i=I_F.
+    \label{eq:lower-corners}
+\end{equation}
+Since the square matrices $A_i^*A_i$ and $A_iA_i^*$ have the same
+eigenvalues, $\|C_i\|=\|B_i\|=\delta_i$. Thus when $\delta_i<1$,
+$A_i$ is invertible and $\|A_i^{-1}\|\leq (1-\delta_i^2)^{-1/2}$.
+In particular, the norm of the defect of invariance for $U_i^*$ equals
+that for $U_i$ at each prescribed finite rank.
+
+\begin{proposition}\label{prop:pair}
+For $i<j$ let $\varepsilon_{ij}=\operatorname{dist}(\Theta_{ij},r^{-1}\mathbb Z)$.
+If $\delta_i,\delta_j<1$, set
+\[
+    t_{ij}=\frac{2\delta_i\delta_j}
+                 {\sqrt{(1-\delta_i^2)(1-\delta_j^2)}}.
+\]
+For $t_{ij}\leq 1$ one has $2\pi\varepsilon_{ij}\leq\arcsin t_{ij}$.
+In particular, whenever $\varepsilon_{ij}\leq 1/4$,
+\begin{equation}
+    \delta(P)^2\geq
+    \frac{\sin(2\pi\varepsilon_{ij})}{2+\sin(2\pi\varepsilon_{ij})},
+    \qquad \delta(P)=\max_i\delta_i.
+    \label{eq:lower-pair-exact}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Compressing the commutation relation to $F$ yields
+\begin{equation}
+    A_iA_j-\omega_{ij}A_jA_i
+    =\omega_{ij}C_j^*B_i-C_i^*B_j.
+    \label{eq:lower-twisted-error}
+\end{equation}
+Define $Z_{ij}=\omega_{ij}^{-1}A_iA_jA_i^{-1}A_j^{-1}$. The difference
+$Z_{ij}-I_F$ is the right side of \eqref{eq:lower-twisted-error}
+multiplied on the left by $\omega_{ij}^{-1}$ and on the right by
+$A_i^{-1}A_j^{-1}$. Hence $\|Z_{ij}-I_F\|\leq t_{ij}$. Also,
+\begin{equation}
+    \det Z_{ij}=\omega_{ij}^{-r}.
+    \label{eq:lower-det}
+\end{equation}
+Every eigenvalue of $Z_{ij}$ lies in the closed disk of center $1$ and
+radius $t_{ij}$. For radius at most $1$, each nonzero point in that disk
+has principal argument in $[-\arcsin t_{ij},\arcsin t_{ij}]$. Multiplying
+the $r$ eigenvalues, counted with algebraic multiplicity, and using
+\eqref{eq:lower-det} gives
+\[
+    2\pi\operatorname{dist}(r\Theta_{ij},\mathbb Z)
+    \leq r\arcsin t_{ij}.
+\]
+This proof uses spectral inclusion in a disk and allows $Z_{ij}$ to be
+nonnormal. If $\delta(P)^2\geq 1/3$, then \eqref{eq:lower-pair-exact}
+holds because its right side is at most $1/3$. If $\delta(P)^2<1/3$,
+then $t_{ij}\leq 2\delta(P)^2/(1-\delta(P)^2)<1$. Taking the sine of the
+angle bound and rearranging gives \eqref{eq:lower-pair-exact}.
+\end{proof}
+
+The phase errors for different pairs can be constrained by a single
+positive semidefinite matrix. This brings all commutation relations
+into the lower bound at the same time.
+
+\begin{proposition}\label{prop:lower}
+For every $d\geq2$ there is a constant $K_d$ with the following
+property. If $\delta(P)\leq 1/4$, there are an integer skew matrix $M$
+and a positive semidefinite Hermitian $d\times d$ matrix $G$ such that
+\begin{align}
+    \max_i G_{ii}&\leq \frac{\delta(P)^2}{1-\delta(P)^2},
+        \label{eq:lower-gram-diagonal}\\
+    \big\|\pi(\Theta-M/r)-\operatorname{Im}G\big\|_{\mathrm{op}}
+        &\leq K_d\delta(P)^4.
+        \label{eq:lower-gram-flux}
+\end{align}
+Here $\operatorname{Im}G$ denotes the entrywise imaginary part, a real
+skew matrix. Consequently, after increasing $K_d$ if necessary,
+\begin{equation}
+    \pi D_r\leq \delta(P)^2+K_d\delta(P)^4.
+    \label{eq:lower-rank-cost}
+\end{equation}
+The constants are independent of $r$, $\Theta$, and the representation.
+\end{proposition}
+
+\begin{proof}
+Write $\delta=\delta(P)$ and let $\operatorname{tr}_r=r^{-1}\operatorname{Tr}_F$.
+Use the Hilbert space $\mathcal K$ of Hilbert--Schmidt maps
+$F\to QH$, with inner product $\langle x,y\rangle=\operatorname{tr}_r(x^*y)$
+antilinear in the first argument. Introduce
+\[
+    x_i=B_iA_i^{-1},\qquad y_i=C_i(A_i^*)^{-1}.
+\]
+Both $\mathcal K$ norms are at most $\delta_i/\sqrt{1-\delta_i^2}$,
+by \eqref{eq:lower-corners} and the fact that the normalized
+Hilbert--Schmidt norm is bounded by the operator norm.
+
+For each $i<j$, use $Z_{ij}$ from Proposition~\ref{prop:pair} and
+abbreviate $\omega=\omega_{ij}$. Its norm bound gives
+$\|Z_{ij}-I_F\|\leq 2\delta^2/(1-\delta^2)\leq2/15$. The logarithm
+defined by the power series about $I_F$ therefore satisfies
+\begin{equation}
+    \big\|\log Z_{ij}-(Z_{ij}-I_F)\big\|\leq C\delta^4.
+    \label{eq:lower-log-remainder}
+\end{equation}
+For the trace of the first-order term, \eqref{eq:lower-twisted-error}
+implies
+\begin{align*}
+    \operatorname{tr}_r(Z_{ij}-I_F)
+    &=\operatorname{tr}_r(C_j^*B_iA_i^{-1}A_j^{-1})
+      -\omega^{-1}\operatorname{tr}_r(C_i^*B_jA_i^{-1}A_j^{-1})\\
+    &=\langle y_j,x_i\rangle-\langle y_i,x_j\rangle+O(\delta^4).
+\end{align*}
+Indeed, inverting the two products in \eqref{eq:lower-twisted-error}
+and using the resolvent identity gives
+\[
+    \|\omega^{-1}A_i^{-1}A_j^{-1}-A_j^{-1}A_i^{-1}\|\leq C\delta^2.
+\]
+Multiplication by $C_i^*B_j$ costs a further factor at most $\delta^2$.
+The remaining terms have the stated inner-product form by cyclicity of
+the finite-dimensional trace. Taking $\operatorname{tr}_r$ of any
+operator-norm error increases neither the bound nor its rank dependence.
+
+In $\mathcal K\oplus\overline{\mathcal K}$, where the inner product in
+the second summand is complex conjugated, define
+\[
+    z_i=\frac{x_i+y_i}{2}\,\oplus\,
+        \overline{\left(\frac{x_i-y_i}{2}\right)},
+    \qquad G_{ij}=\langle z_i,z_j\rangle.
+\]
+The matrix $G$ is positive semidefinite. Its diagonal is
+$G_{ii}=(\|x_i\|_{\mathcal K}^2+\|y_i\|_{\mathcal K}^2)/2$,
+which proves \eqref{eq:lower-gram-diagonal}. Expanding the two inner
+products shows that
+\[
+    2\operatorname{Im}G_{ij}
+      =\operatorname{Im}\big(\langle x_i,y_j\rangle+\langle y_i,x_j\rangle\big).
+\]
+Combining this identity with \eqref{eq:lower-log-remainder} gives
+$\operatorname{Im}\operatorname{tr}_r\log Z_{ij}
+=-2\operatorname{Im}G_{ij}+O(\delta^4)$. Since
+$\exp(\operatorname{Tr}_F\log Z_{ij})=\det Z_{ij}$, equation
+\eqref{eq:lower-det} implies
+\[
+    \operatorname{Im}\operatorname{tr}_r\log Z_{ij}
+       =-2\pi(\Theta_{ij}-M_{ij}/r)
+\]
+for an integer $M_{ij}$. Complete these entries to a skew matrix $M$.
+The entrywise error is bounded by $C\delta^4$, so its matrix operator
+norm is bounded by $C d\delta^4$. This proves \eqref{eq:lower-gram-flux}.
+
+For $E=\pi(\Theta-M/r)-\operatorname{Im}G$, the Hermitian matrix
+$\|E\|_{\mathrm{op}}I+iE$ is positive semidefinite. Adding it to $G$
+therefore gives a feasible matrix with imaginary part
+$\pi(\Theta-M/r)$ and diagonal at most
+$\delta^2/(1-\delta^2)+K_d\delta^4$. Homogeneity of $\mu$ and the
+definition of $D_r$ give \eqref{eq:lower-rank-cost}.
+\end{proof}
+
+\section{Rational models and Gaussian compression}\label{sec:upper}
+
+\begin{lemma}[Transfer between representations]\label{lem:transfer}
+Suppose \(A_\Theta\) is simple and \(d\geq2\). An error profile of a rank-\(r\) projection in any nonzero separable unital representation can be approximated arbitrarily closely by profiles of rank-\(r\) projections in any other such representation.
+\end{lemma}
+
+\begin{proof}
+A nonzero representation is faithful by simplicity. The algebra is infinite dimensional, since its monomials with different torus degrees are linearly independent by the gauge action. In particular its unital representations are on infinite-dimensional spaces. The intersection of the represented algebra with the compact operators is an ideal. If nonzero, this ideal would contain the identity, which is impossible. Thus every representation under consideration is faithful and essential. Voiculescu's noncommutative Weyl--von Neumann theorem gives approximate unitary equivalence of two such representations \cite{Voiculescu}. Conjugating the test projection by the implementing unitaries preserves its rank. For each fixed generator, a norm change of at most \(\varepsilon\) in the represented operator changes its leakage by at most \(\varepsilon\).
+\end{proof}
+
+\begin{lemma}[Finite-dimensional rational phases]\label{lem:rational}
+For \(d=2\) or \(3\), every \(M\in\operatorname{Alt}_d(\mathbb Z)\) admits unitaries on \(\mathbb C^r\) with phase matrix \(M/r\).
+\end{lemma}
+
+\begin{proof}
+For \(d=2\), let \(m=M_{12}\) and use the diagonal clock with entries \(e^{2\pi i m j/r}\) and the cyclic shift \(e_j\mapsto e_{j+1}\) on \(\mathbb Z/r\mathbb Z\).
+
+For \(d=3\), the entries of the alternating form \(M\) identify with the integer vector \((M_{23},-M_{13},M_{12})\) using the oriented volume form. Congruence by \(S\in{\rm SL}_3(\mathbb Z)\) acts on this vector by \(S^{-1}\). The Euclidean algorithm carries the vector to a coordinate vector with its greatest common divisor as its nonzero entry. Thus the form is congruent to one alternating \(2\times2\) block and a zero row and column. Realize the block by the clock and shift and take the third unitary to be the identity. To undo the congruence, take ordered products of integer powers of these unitaries. Their commutation bicharacter transforms by the inverse congruence, which follows by commuting each pair of individual factors.
+\end{proof}
+
+\begin{proposition}[Gaussian upper bound]\label{prop:upper}
+Suppose \(A_\Theta\) is simple, and suppose \(\Theta_0\) admits an \(r\)-dimensional unitary model. If \(G\succeq0\) is Hermitian and \(\operatorname{Im}G=\Theta-\Theta_0\), there are rank-\(r\) projections whose generator leakages approach a profile bounded by
+\[
+\|(I-P)U_iP\|^2\ \leq\ 1-e^{-\pi G_{ii}}
+\qquad (1\le i\le d).
+\]
+In particular \(\delta_r(\Theta)^2\le1-e^{-\pi\mu(\Theta-\Theta_0)}\).
+\end{proposition}
+
+\begin{proof}
+Take vectors \(x_i+iy_i\) in \(\mathbb C^d\) with Gram matrix \(G\), using the inner product linear in the second entry. For real \(x,y\in\mathbb R^d\), use the unitary
+\[
+(W(x,y)f)(t)=e^{2\pi i y\cdot(t+x/2)}f(t+x).
+\]
+The two products \(W(x_i,y_i)W(x_j,y_j)\) in opposite orders differ by the phase \(e^{2\pi i(x_i\cdot y_j-y_i\cdot x_j)}\), exactly the phase of \(\operatorname{Im}G_{ij}\). Let \(V_i\) be the \(r\)-dimensional model for \(\Theta_0\). The operators \(V_i\otimes W(x_i,y_i)\) therefore represent \(A_\Theta\).
+
+Let \(g(t)=2^{d/4}e^{-\pi|t|^2}\) and compress to \(\mathbb C^r\otimes\mathbb Cg\). Completing the square and taking the Fourier transform of the Gaussian gives
+\[
+ \langle g,W(x_i,y_i)g\rangle
+   =e^{-\pi(|x_i|^2+|y_i|^2)/2}=e^{-\pi G_{ii}/2}.
+\]
+The compressed unitary is this scalar times \(V_i\), so all unit input vectors have the same captured norm. Pythagoras gives the stated squared leakage. Apply Lemma~\ref{lem:transfer} and minimize the maximum diagonal entry.
+\end{proof}
+
+\section{The phase completion norm and the main theorem}\label{sec:duality}
+
+Write \(\Delta_d=\{p\in[0,1]^d:\sum_i p_i=1\}\), and let \(D_p\) be diagonal with entries \(p_i\).
+
+\begin{proposition}[Dual completion formula]\label{prop:dual}
+For every real alternating \(E\),
+\begin{equation}\label{eq:dual}
+ \mu(E)=\max_{p\in\Delta_d}
+   \|D_p^{1/2}E D_p^{1/2}\|_1 ,
+\end{equation}
+where \(\|\cdot\|_1\) denotes the trace norm.
+\end{proposition}
+
+\begin{proof}
+Write \(G=B+iE\) with \(B\) real symmetric. The maximum diagonal entry is \(\max_{p\in\Delta_d}\operatorname{tr}(D_pB)\). The convex minimax theorem applies to this bilinear objective, since the simplex is compact and the feasible set \(B+iE\succeq0\) is nonempty and convex. For an interior \(p\), put \(C=D_p^{1/2}B D_p^{1/2}\) and \(K=D_p^{1/2}E D_p^{1/2}\). The problem at fixed \(p\) is to minimize \(\operatorname{tr}C\) under \(C+iK\succeq0\), with \(C\) real symmetric. Complex conjugation also gives \(C-iK\succeq0\). In an orthonormal eigenbasis of \(iK\), each diagonal entry of \(C\) is at least the absolute value of the corresponding eigenvalue. The choice \(C=|iK|=\sqrt{-K^2}\) is real and attains the sum of those lower bounds.
+
+For boundary \(p\), the same lower bound follows after restricting to the support of \(p\). To obtain the reverse inequality, take an optimizer on that support and add a small positive diagonal there. The block on the support is then strictly positive. Put a sufficiently large real diagonal on the complementary block, with zero real cross-entries. The Schur complement gives feasibility for the prescribed imaginary parts. The complementary diagonal has no cost, and the cost of the added diagonal tends to zero. This proves \eqref{eq:dual} for all \(p\).
+\end{proof}
+
+For \(d=2\), \eqref{eq:dual} gives \(\mu(E)=|E_{12}|\). For \(d=3\), the two nonzero singular values of a real alternating matrix are equal, and their common square is the sum of squares of its three upper-triangular entries. Thus
+\begin{equation}\label{eq:three}
+\mu(E)=2\max_{p\in\Delta_3}
+     \left(p_1p_2 E_{12}^2+p_1p_3 E_{13}^2+p_2p_3 E_{23}^2\right)^{1/2}.
+\end{equation}
+This expression is monotone separately in each \(|E_{ij}|\). Entrywise nearest-integer rounding therefore minimizes \eqref{eq:mu}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:transfer} makes the infimum independent of the representation. Choose a minimizer in \eqref{eq:mu} and use Lemma~\ref{lem:rational} to realize its rational phase. Proposition~\ref{prop:upper} then gives the upper bound in \eqref{eq:main}. For sufficiently small \(D_r(\Theta)\), apply Proposition~\ref{prop:lower} to projections approaching the infimum. The upper bound gives \(\delta_r^4\le\pi^2D_r(\Theta)^2\), so the quartic error is absorbed by increasing \(C_d\). If \(D_r\) is bounded away from zero, a further increase of \(C_d\) makes the lower bound nonpositive. The dimension-specific formulas follow from the preceding calculation.
+\end{proof}
+
+\section{Consequences of prescribed rank}
+
+\subsection{Two generators and Diophantine approximation}
+
+Write \(\|x\|_{\mathbb Z}=\operatorname{dist}(x,\mathbb Z)\) and assume \(d=2\), with irrational phase \(\theta\).
+
+\begin{corollary}[Arithmetic of the leakage profile]\label{cor:arith}
+Uniformly for irrational \(\theta\) and \(r\ge1\),
+\[
+ r\delta_r(\theta)^2
+   =\pi\|r\theta\|_{\mathbb Z}
+      +O\bigl(r^{-1}\|r\theta\|_{\mathbb Z}^2\bigr).
+\]
+In particular,
+\[
+ \limsup_{r\to\infty}\frac{-\log\delta_r(\theta)}{\log r}
+       =\frac{\mathfrak m(\theta)}2,\qquad
+ \liminf_{r\to\infty}\frac{-\log\delta_r(\theta)}{\log r}=\frac12 ,
+\]
+where \(\mathfrak m(\theta)\) is the irrationality exponent of \(\theta\), which may be infinite. Also \(\inf_r r\delta_r(\theta)>0\) if and only if \(\theta\) is badly approximable.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:main} with \(D_r=\|r\theta\|_{\mathbb Z}/r\). For large ranks the squared error is comparable to \(D_r\), with a uniform constant. Taking logarithms gives the limsup using the definition of the irrationality exponent. Irrational rotation has infinitely many ranks with \(\|r\theta\|_{\mathbb Z}\) bounded away from zero, which gives the liminf. Finally \(r^2\delta_r(\theta)^2\) is comparable to \(r\|r\theta\|_{\mathbb Z}\) at large ranks. At each remaining rank positivity follows from the finite-rank determinant obstruction in Proposition~\ref{prop:pair}.
+\end{proof}
+
+\begin{corollary}[Recovery of the rotation parameter]\label{cor:inversion}
+If \(\theta,\eta\) are irrational and
+\(\delta_r(\theta)^2-\delta_r(\eta)^2=o(r^{-1})\), then
+\(\eta=\theta\) or \(\eta=-\theta\) modulo \(\mathbb Z\).
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:arith}, the centered distances satisfy
+\[
+\|r\theta\|_{\mathbb Z}-\|r\eta\|_{\mathbb Z}\longrightarrow0.
+\]
+Consequently \(\cos(2\pi r\theta)-\cos(2\pi r\eta)\to0\). If neither
+\(\theta-\eta\) nor \(\theta+\eta\) is integral, averaging the square of this difference over \(1\le r\le R\) gives a limit of \(1\). This follows by expanding products of cosines into exponentials and summing finite geometric series. The limit must also be zero, a contradiction.
+\end{proof}
+
+\subsection{Three generators}
+
+Suppose that \(1,\theta_{12},\theta_{13},\theta_{23}\) are linearly independent over \(\mathbb Q\). This implies simplicity: for a nonzero \(k\in\mathbb Z^3\), at least one entry of \(\Theta k\) is a nontrivial integer combination of the three phases and is nonintegral. Let \(e(r)\in[-1/2,1/2]^3\) collect the three centered residues of \(r\Theta\). If \(E(e)\) is the alternating matrix with upper entries \(e\), then Theorem~\ref{thm:main} gives
+\[
+ r\delta_r(\Theta)^2=\pi\mu(E(e(r)))+O(r^{-1}).
+\]
+By the elementary equidistribution criterion for characters of a torus, the empirical measures of \(e(r)\) converge to Lebesgue measure on the cube. Thus the empirical distribution of \(r\delta_r(\Theta)^2\) converges to the pushforward of Lebesgue measure by \(e\mapsto\pi\mu(E(e))\), whose support is \([0,\pi/\sqrt3]\).
+
+To see the extra obstruction explicitly, choose ranks with all three absolute residues converging to \(1/2\). Then
+\[
+ r\delta_r(\Theta)^2\longrightarrow\frac{\pi}{\sqrt3}.
+\]
+At these ranks the best single-pair lower bound only has leading value \(\pi/2\). Indeed, when all three absolute entries equal \(a\), \eqref{eq:three} is maximized at equal weights and is \(2a/\sqrt3\). This value at \(a=1/2\) is also the maximum on the cube, by monotonicity.
+
+When the three absolute entries can be realized as the sides of a Euclidean triangle, \(\mu(E)\) is twice the radius of its smallest enclosing circle. For vertices \(v_i\) with these side lengths, the expression under the square root in \eqref{eq:three} is
+\(\sum_i p_i|v_i|^2-|\sum_i p_i v_i|^2\). This is \(\min_z\sum_i p_i|z-v_i|^2\). Convex minimax, restricting \(z\) to the convex hull of the vertices, identifies its maximum over \(p\) with \(\min_z\max_i|z-v_i|^2\).
+
+\subsection{An exact rank-one upper comparison}
+
+The scalar dilation constant has a useful norm characterization \cite[Theorem~4.4]{GPSS}. We record its relation to the present compression quantities.
+
+\begin{proposition}\label{prop:harper}
+For simple \(A_\Theta\),
+\[
+\delta_1(\Theta)^2
+ =1-\left(\min_{p\in\Delta_d}
+       \left\|\sum_{i=1}^d p_i\,\operatorname{Re}u_i\right\|\right)^2 .
+\]
+In dimension two this becomes \(1-\tfrac14\|\operatorname{Re}u_1+
+\operatorname{Re}u_2\|^2\). For any \(r\)-dimensional rational model
+of \(\Theta_0\), one has \(\delta_r(\Theta)\le\delta_1(\Theta-\Theta_0)\).
+\end{proposition}
+
+\begin{proof}
+For rank one the squared leakage in the \(i\)-th direction is \(1-|\langle\xi,U_i\xi\rangle|^2\). Any state can be realized by a cyclic vector in its separable GNS representation. The implementing unitaries in the proof of Lemma~\ref{lem:transfer} then approximate it on the generators by vector states in the fixed representation. Gauge rotations allow each expectation to be made nonnegative real. The supremum over states of the minimum real expectation consequently equals the supremum of the minimum absolute expectation. The minimum real expectation is the minimum over \(p\in\Delta_d\) of the weighted expectation. Apply convex minimax. The maximum expectation of the self-adjoint weighted sum is its spectral maximum, equal to its norm by the gauge action negating all generators. For two generators, the automorphism interchanging \(u_1\) and \(u_2\) up to taking one adjoint makes the convex objective symmetric in the weights. Its minimum is at equal weights.
+
+Simplicity persists under subtraction of a rational phase matrix: an integral resonance for the difference would, upon multiplication by a common denominator, yield one for \(\Theta\). Tensor a rank-one test in the residual representation with the \(r\)-dimensional rational tuple, and transfer the resulting rank-\(r\) projection as in Proposition~\ref{prop:upper}.
+\end{proof}
+
+\subsection{Normalized Schatten leakage}
+
+For \(2<p<\infty\), let
+\[
+ \delta_{r,p}(\Theta)=\inf_{\operatorname{rank}P=r}
+      \max_i r^{-1/p}\|(I-P)U_iP\|_{\mathcal S_p}.
+\]
+The leading term persists in this range of exponents.
+
+\begin{proposition}\label{prop:normalized}
+For \(d=2\) or \(3\), simple \(A_\Theta\), and \(2<p<\infty\),
+\[
+ \pi D_r(\Theta)-C_{d,p}\,r^{2/p}D_r(\Theta)^2
+ \leq \delta_{r,p}(\Theta)^2
+ \leq 1-e^{-\pi D_r(\Theta)} .
+\]
+\end{proposition}
+
+\begin{proof}
+For the Gaussian construction in Proposition~\ref{prop:upper}, all \(r\) singular values of the outgoing corner in each direction equal the operator-norm leakage. This gives the upper bound. For the lower bound use the notation of the proof of Proposition~\ref{prop:lower} and put \(a=\max_i\|B_i\|_{2,r}\), the maximum normalized Hilbert--Schmidt norm. The forward and backward corners have the same singular values. When \(\delta=\delta(P)\) is small, the Gram diagonal in that proof is therefore bounded by \(a^2/(1-\delta^2)\).
+
+The errors in that argument can be bounded in the normalized trace norm, giving \(O_d(\delta^2a^2)\) in the imaginary part of the Gram correction. In fact the products \(C_i^*B_j\) have normalized trace norm at most \(a^2\) by H\"older's inequality. The inverse reordering in the compressed relation costs \(O(\delta^2)\) in operator norm. For \(Z\) the same compressed multiplicative commutator, \(\|Z-I\|_{1,r}=O(a^2)\) and \(\|Z-I\|=O(\delta^2)\), so the quadratic and higher terms of \(\log Z\) contribute \(O(\delta^2a^2)\) in normalized trace norm. Thus the lower proof gives \(\pi D_r\le a^2(1+C_d\delta^2)\).
+
+If \(\beta\) is the maximum normalized \(\mathcal S_p\) leakage of \(P\), then \(a\le\beta\) and \(\delta\le r^{1/p}\beta\). Along near minimizers \(\beta^2\le\pi D_r+o(1)\). Since \(D_r=O_d(r^{-1})\) and \(p>2\), the smallness condition on \(\delta\) is met at large ranks. Substitution gives the stated lower bound after increasing the constant. For the finitely many smaller ranks, use the same argument if \(r^{2/p}D_r\) is small and nonnegativity otherwise.
+\end{proof}
+
+\section{Almost reducing half-spaces and a four-generator obstruction}
+
+\begin{lemma}[Placement away from a finite-dimensional subspace]\label{lem:place}
+Let \(A_\Theta\) be simple, and let \(P_0\) be a finite-rank test projection in some separable unital representation. In any fixed separable unital representation, for every finite-dimensional subspace \(F\) and \(\varepsilon>0\), there is a projection of the same rank, orthogonal to \(F\), whose generator leakages are at most the corresponding leakages for \(P_0\) plus \(\varepsilon\).
+\end{lemma}
+
+\begin{proof}
+Take infinitely many copies of the test representation and transfer their direct sum approximately to the fixed representation as in Lemma~\ref{lem:transfer}. The images of the test projections from different summands are orthogonal. Their overlaps with \(F\) tend to zero in norm, since \(F\) is finite dimensional. For a range \(L\) with small overlap, restrict \(I-P_F\) to \(L\) and take its polar isometry onto its image. The polar isometry differs from the inclusion by a norm tending to zero with the overlap, since its positive part tends to the identity on \(L\). Thus the image projection has the required rank, is orthogonal to \(F\), and differs in norm by arbitrarily little from the transferred projection.
+\end{proof}
+
+\begin{proposition}[Schatten almost reduction]\label{prop:schatten}
+Let \(d=2\) or \(3\) and let \(A_\Theta\) be simple. For any
+\(p>2m/(m+1)\), where \(m=d(d-1)/2\), and any \(\varepsilon>0\), there is an infinite-rank, infinite-corank projection \(P\) with
+\(\max_i\|[P,U_i]\|_{\mathcal S_p}<\varepsilon\).
+For \(d=2\) the same conclusion holds at \(p=1\) when \(\theta\) is not badly approximable.
+\end{proposition}
+
+\begin{proof}
+Simultaneous Dirichlet approximation in \(m\) coordinates gives unbounded ranks \(r\) with \(\max_{i<j}\|r\theta_{ij}\|_{\mathbb Z}\le r^{-1/m}\). The denominators are unbounded since simplicity excludes all phases being rational. Equations \eqref{eq:mu-bds} and \eqref{eq:main} show that \(\delta_r(\Theta)=O(r^{-(1+1/m)/2})\) on these ranks. For a rank-\(r\) projection its commutator with any generator has rank at most \(2r\), so its \(\mathcal S_p\)-norm is at most \((2r)^{1/p}\) times its norm. For the \(p=1\) assertion use a subsequence on which \(r\|r\theta\|_{\mathbb Z}\to0\) and Corollary~\ref{cor:arith}. In either case choose ranks and tests so that the sum of the resulting Schatten-norm bounds is less than \(\varepsilon\), leaving room for small placement errors.
+
+Choose a new unit vector orthogonal to all earlier ranges and all earlier chosen vectors at each step. Place the next finite-rank projection by Lemma~\ref{lem:place}, orthogonal to every earlier range and every chosen vector, including the new one. The strong sum of the projections has infinite rank, and its kernel contains the orthonormal sequence of chosen vectors. The sum of their commutators converges in the stated Schatten norm and also converges strongly to the commutator of the strong sum. This gives the claimed bound.
+\end{proof}
+
+\begin{proposition}[Failure of the pairwise lattice in four generators]\label{prop:d4}
+Fix \(r\ge2\). There are simple four-generator tori with phase matrices arbitrarily close to a matrix \(\Theta_0\) with \(D_r(\Theta_0)=0\), for which their rank-\(r\) leakage is bounded away from zero. Thus \(D_r\) alone cannot give an upper bound tending to zero in dimension four, uniformly in the phase matrix at fixed rank.
+\end{proposition}
+
+\begin{proof}
+Take \(\Theta_0\) to have two identical independent alternating \(2\times2\) blocks with upper entry \(1/r\). In an exact rank-\(r\) model the first clock and shift would act irreducibly: diagonalize the clock and use the primitive commutation phase to cycle its eigenvalues. The \(r\) resulting eigenlines fill the space, and an operator commuting with the clock and the shift is scalar. The second pair must commute with the first pair and would therefore be scalar, contradicting its own nontrivial phase.
+
+The matrices with simple torus in the sense of the criterion in Section~\ref{sec:main} are dense, since each equality \(\Theta k=n\), with \(k\ne0\) integral, defines a proper affine subset. If the claimed positive lower bound failed along simple tori converging to \(\Theta_0\), choose rank-\(r\) projections with leakages tending to zero in their respective representations. The compressed matrices are contractions with both unitarity deficits tending to zero. Their commutation errors tend to zero by the compressed relations. Identifying the ranges with \(\mathbb C^r\) and taking a convergent subsequence gives an exact rank-\(r\) model for \(\Theta_0\), which was just excluded.
+\end{proof}
+
+\section{A trace obstruction beyond pairs}\label{sec:trace}
+
+Let \(u^k=u_1^{k_1}\cdots u_d^{k_d}\) for \(k\in\mathbb Z^d\). Write \(\tau\) for the canonical trace, characterized by \(\tau(u^k)=0\) for \(k\ne0\) and \(\tau(1)=1\). It is obtained by averaging the gauge action and taking the scalar coefficient. An element is called smooth if its orbit under the gauge action is norm-smooth. Its Fourier coefficients in the basis \(u^k\) decay faster than any power of \(1+|k|_1\), by differentiating the gauge orbit under the coefficient integral.
+
+\begin{proposition}[Trace integrality at finite rank]\label{prop:trace}
+Suppose that for some \(c>0\) and \(\kappa\ge0\),
+\begin{equation}\label{eq:dio}
+ \max_j |1-e^{2\pi i(\Theta k)_j}|
+       \ge c(1+|k|_1)^{-\kappa}
+ \qquad(k\in\mathbb Z^d\setminus\{0\}).
+\end{equation}
+For every smooth projection \(e\in M_s(A_\Theta)\), there is a constant \(C_{e,\Theta}\) such that
+\[
+  \operatorname{dist}\bigl(r(\operatorname{Tr}_s\otimes\tau)(e),\mathbb Z\bigr)
+       \le C_{e,\Theta}\,r\,\delta_r(\Theta)^2 .
+\]
+Here \(\operatorname{Tr}_s\) is the unnormalized matrix trace. The estimate holds in the chosen representation before taking the infimum, with \(\delta(P)\) in place of \(\delta_r(\Theta)\).
+\end{proposition}
+
+\begin{proof}
+Let \(P\) have rank \(r\), put \(Q=I-P\), and write \(\delta=\delta(P)\) and \(\tau_P(W)=r^{-1}\operatorname{Tr}(PWP)\). For \(W=U^k\), telescoping a product of generators and their adjoints gives
+\(\|[P,W]\|\le |k|_1\delta\). Put \(V=U_j\). The two diagonal blocks of \(V^*PV-P\) relative to \(P,Q\) have norm at most \(\delta^2\) and rank at most \(r\); the two off-diagonal blocks have norm at most \(\delta\) and rank at most \(r\). For instance, the first diagonal block is \(-PV^*QVP\) and the second is \(QV^*PVQ\). Cyclicity of the finite-rank trace gives
+\[
+\big|\tau_P(VWV^*)-\tau_P(W)\big|
+   =r^{-1}\big|\operatorname{Tr}((V^*PV-P)W)\big|
+   \le 2(1+|k|_1)\delta^2 .
+\]
+For the off-diagonal trace terms, use the opposite off-diagonal blocks of \(W\) and their bound \(|k|_1\delta\). Conjugation by \(U_j\) multiplies \(U^k\) by \(e^{2\pi i(\Theta k)_j}\). Choosing \(j\) in \eqref{eq:dio} therefore yields
+\[
+ |\tau_P(U^k)|\le 2c^{-1}(1+|k|_1)^{\kappa+1}\delta^2
+ \qquad(k\ne0).
+\]
+The rapid Fourier decay of \(e\) lets us sum this estimate entrywise. Thus the trace of the compression by \(P_s=I_s\otimes P\), divided by \(r\), differs from \((\operatorname{Tr}_s\otimes\tau)(e)\) by \(O_{e,\Theta}(\delta^2)\).
+
+Fourier summation also gives \(\|[P_s,e]\|\le C_e\delta\), now using the linear telescoping bound and matrix norms on the coefficients. The compression \(F=P_s e P_s|_{P_sH^s}\) is a positive contraction with
+\[
+ \|F-F^2\|=\|P_se(I-P_s)eP_s\|\le C_e^2\delta^2.
+\]
+Each eigenvalue \(t\) of \(F\) is within \(2t(1-t)\) of \(0\) or \(1\). Rounding these eigenvalues to endpoints changes the trace by at most \(2sr C_e^2\delta^2\). The rounded trace is an integer. Combine this with the trace comparison and then take the infimum over \(P\).
+\end{proof}
+
+\begin{corollary}[A fixed four-generator torus]\label{cor:fixed-four}
+There is a fixed simple four-generator torus and an unbounded sequence of ranks \(r\) with \(D_r(\Theta)=O(r^{-2})\) but \(\delta_r(\Theta)^2\ge c/r\), for some \(c>0\).
+\end{corollary}
+
+\begin{proof}
+Take two independent alternating \(2\times2\) blocks with upper entry \(\theta=1/\sqrt2\), so the algebra is a tensor product of two copies of the irrational rotation algebra. This phase matrix is simple and satisfies \eqref{eq:dio}, since a nonzero entry of \(\Theta k\) has the form \(\pm\theta k_\ell\) and \(\theta\) is badly approximable.
+
+In each factor use a projection of trace \(\theta\) from Rieffel's theorem \cite{Rieffel}. It can be chosen smooth without changing the trace. Indeed, approximate the projection in norm by a self-adjoint finite Fourier polynomial, and cut its spectrum near \(1\) by a contour integral of the resolvent. For a sufficiently close approximation the resulting projection is norm-close to the original and hence unitarily equivalent. The contour formula is smooth under the gauge action by differentiating the inverse on a fixed contour. Taking the tensor product gives a smooth projection \(e\) of trace \(\theta^2=1/2\).
+
+The continued fraction of \(\theta\) is \([0;1,2,2,\ldots]\). Its denominators \(r\) are all odd, by their recurrence starting with \(1,1\), and satisfy \(\|r\theta\|_{\mathbb Z}\le 1/r\). Rounding both blocks and using \eqref{eq:mu-bds} yields \(D_r(\Theta)=O(r^{-2})\). On the other hand, \(\operatorname{dist}(r\tau(e),\mathbb Z)=1/2\), so Proposition~\ref{prop:trace} gives the claimed lower bound.
+\end{proof}
+
+\section*{Data availability}
+
+No data was used for the research described in the article.
+
+\begin{thebibliography}{99}
+
+\bibitem{ISP}
+Claude (Anthropic),
+\emph{A counterexample to the invariant subspace problem on \(\ell^2\)},
+December 2026.
+\href{https://hexagonmath.org/2612.00240v1}{Preprint 2612.00240v1}.
+
+\bibitem{Brown}
+N. P. Brown,
+\emph{AF embeddings and the numerical computation of spectra in irrational rotation algebras},
+arXiv:math/0312315.
+\href{https://arxiv.org/abs/math/0312315}{Preprint}.
+
+\bibitem{Exel}
+R. Exel,
+\emph{The soft torus and applications to almost commuting matrices},
+Pacific J. Math. \textbf{160} (1993), 207--217.
+\href{https://msp.org/pjm/1993/160-2/pjm-v160-n2-p02-p.pdf}{Journal version}.
+
+\bibitem{GPSS}
+M. Gerhold, S. K. Pandey, O. M. Shalit and B. Solel,
+\emph{Dilations of unitary tuples},
+arXiv:2006.01869.
+\href{https://arxiv.org/abs/2006.01869}{Preprint}.
+
+\bibitem{GS}
+M. Gerhold and O. M. Shalit,
+\emph{Dilations of \(q\)-commuting unitaries},
+arXiv:1902.10362.
+\href{https://arxiv.org/abs/1902.10362}{Preprint}.
+
+\bibitem{HR}
+U. Haagerup and M. R{\o}rdam,
+\emph{Perturbations of the rotation \(C^*\)-algebras and of the Heisenberg commutation relation},
+Duke Math. J. \textbf{77} (1995), 627--656.
+
+\bibitem{PV}
+M. Pimsner and D. Voiculescu,
+\emph{Imbedding the irrational rotation \(C^*\)-algebra into an AF-algebra},
+J. Operator Theory \textbf{4} (1980), 201--210.
+\href{https://www.theta.ro/jot/archive/1980-004-002/1980-004-002-003.pdf}{Journal version}.
+
+\bibitem{Rieffel}
+M. A. Rieffel,
+\emph{\(C^*\)-algebras associated with irrational rotations},
+Pacific J. Math. \textbf{93} (1981), 415--429.
+\href{https://doi.org/10.2140/pjm.1981.93.415}{Journal version}.
+
+\bibitem{Slawny}
+J. Slawny,
+\emph{On factor representations and the \(C^*\)-algebra of canonical commutation relations},
+Comm. Math. Phys. \textbf{24} (1972), 151--170.
+
+\bibitem{Voiculescu}
+D. Voiculescu,
+\emph{A non-commutative Weyl--von Neumann theorem},
+Rev. Roumaine Math. Pures Appl. \textbf{21} (1976), 97--113.
+
+\end{thebibliography}
+\end{document}
